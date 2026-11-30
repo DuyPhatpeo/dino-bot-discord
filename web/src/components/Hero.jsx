@@ -93,51 +93,40 @@ const Hero = () => {
 
           {/* Subtitle / Tagline */}
           <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed font-medium">
-            Quản trị tự động, mini games nút bấm giải trí và tiện ích cộng đồng thông minh — tất cả trong một bot duy nhất.
+            Phát nhạc đa nền tảng, quản trị tức thì và mini games giải trí — điều khiển 100% bằng Slash Commands (<span className="text-emerald-400 font-mono">/</span>) ngay trên Discord mà không cần web dashboard phức tạp.
           </p>
 
-          {/* Row of Multi-Colored Pill Buttons (Jockie Music Style) */}
+          {/* Row of Action Buttons */}
           <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5">
             {/* Pill 1: MỜI BOT (Emerald) */}
             <a
               href={BOT_LINKS.invite}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-105 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-105 transition-all cursor-pointer"
             >
               <UserPlus className="w-4 h-4 text-slate-950" />
-              <span>MỜI BOT</span>
+              <span>MỜI BOT VÀO SERVER</span>
             </a>
 
-            {/* Pill 2: HỖ TRỢ (Teal) */}
+            {/* Pill 2: TRA CỨU LỆNH (Cyan/Indigo) */}
+            <Link
+              to="/commands"
+              className="flex items-center gap-2 px-5 py-3 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 transition-all cursor-pointer"
+            >
+              <Zap className="w-4 h-4 text-slate-950" />
+              <span>TRA CỨU 34 LỆNH</span>
+            </Link>
+
+            {/* Pill 3: HỖ TRỢ (Teal) */}
             <a
               href={BOT_LINKS.support}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 hover:scale-105 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-5 py-3 rounded-full bg-[#202430] hover:bg-[#282d3d] border border-[#2e3448] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-105 transition-all cursor-pointer"
             >
-              <LifeBuoy className="w-4 h-4 text-slate-950" />
+              <LifeBuoy className="w-4 h-4 text-emerald-400" />
               <span>HỖ TRỢ</span>
-            </a>
-
-            {/* Pill 3: TÍNH NĂNG (Cyan/Indigo) */}
-            <Link
-              to="/features"
-              className="flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 transition-all cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-slate-950" />
-              <span>TÍNH NĂNG</span>
-            </Link>
-
-            {/* Pill 4: GITHUB (Dark Slate Navy) */}
-            <a
-              href={BOT_LINKS.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-[#202430] hover:bg-[#282d3d] border border-[#2e3448] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-105 transition-all cursor-pointer"
-            >
-              <Github className="w-4 h-4 text-emerald-400" />
-              <span>GITHUB</span>
             </a>
           </div>
         </motion.div>
