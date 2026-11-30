@@ -153,11 +153,16 @@ python .agents/skills/ui-ux-pro-max/scripts/search.py "mobile navigation menu" -
    - `bot/`: Discord.js v14 bot runtime (34 commands across 5 modules: Music, Moderation, Fun, Utility, Slash).
    - `web/`: React 19 + Vite + Tailwind CSS v4 web application.
    - `package.json`: Root package managing monorepo scripts.
-2. **Version Synchronization**:
+2. **Design System & Durable Artifacts**:
+   - `PRODUCT.md`: Authoritative source of product truth, user personas, core positioning, and principles (Impeccable schema 1).
+   - `DESIGN.md`: Authoritative source of design system tokens (YAML frontmatter) and visual guidelines (Impeccable/Taste Skill schema 1).
+   - `.impeccable/config.json`: Build path runtime configuration (`{"buildPath": "code"}`).
+   - `.agents/skills/taste-skill`: Canonical installation of Taste Skill (frontmatter: `design-taste-frontend`).
+3. **Version Synchronization**:
    - Every release version must be synchronized across: root `package.json`, `bot/package.json`, `web/package.json`, `web/src/data/botData.js`, and `README.md`.
-3. **Language Rules**:
+4. **Language Rules**:
    - Code comments: **English**.
    - Git commits: **English** using Conventional Commits (`feat`, `fix`, `style`, `refactor`, `perf`, `chore`).
    - Chat interactions: **Vietnamese** (as per user instruction).
-4. **Tool Execution on Windows**:
+5. **Tool Execution on Windows**:
    - PowerShell scripts and npm commands must use `cmd.exe /c "npm ..."` or direct node/npx executions when execution policies are restricted.
