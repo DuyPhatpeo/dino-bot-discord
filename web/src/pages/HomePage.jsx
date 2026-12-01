@@ -1,6 +1,5 @@
 import React from "react";
 import Hero from "../components/Hero";
-import Stats from "../components/Stats";
 import DiscordPreview from "../components/DiscordPreview";
 import CtaSection from "../components/CtaSection";
 
@@ -10,10 +9,7 @@ const HomePage = () => {
       {/* 1. Green Emerald Hero Banner fading into Gray Body */}
       <Hero />
 
-      {/* 2. Minimal Stats Strip */}
-      <Stats />
-
-      {/* 3. Alternating Feature Showcases (4 Featured Discord Experiences) */}
+      {/* 2. Alternating Feature Showcases (4 Featured Discord Experiences) */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 relative z-10">
         <div className="max-w-2xl mx-auto text-center mb-14 lg:mb-18">
           <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
@@ -27,7 +23,7 @@ const HomePage = () => {
         <DiscordPreview />
       </section>
 
-      {/* 4. Full-width Emerald CTA Banner right above Footer */}
+      {/* 3. Full-width Emerald CTA Banner right above Footer */}
       <CtaSection />
     </div>
   );
