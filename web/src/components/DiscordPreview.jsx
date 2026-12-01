@@ -1,17 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SIMULATOR_TABS } from "../data/botData";
-import {
-  Hash,
-  CheckCircle2,
-  Music,
-  Gamepad2,
-  Gift,
-  ShieldAlert,
-  Plus,
-  Smile,
-  Check,
-} from "lucide-react";
+import { Hash, CheckCircle2, Plus, Smile } from "lucide-react";
 
 const logo = "/logo.png";
 
@@ -19,42 +9,22 @@ const SHOWCASE_DETAILS = {
   play: {
     channel: "kenh-am-nhac",
     title: "Phát Nhạc Đa Nền Tảng",
-    desc: "Phát nhạc trực tiếp từ YouTube, Spotify, SoundCloud và Zing MP3 với độ trễ thấp. Thành viên điều khiển phát, tạm dừng và hàng đợi ngay trên tin nhắn.",
-    highlights: [
-      "Hỗ trợ link bài hát và playlist phổ biến",
-      "Nút điều khiển Tạm dừng, Bỏ qua, Hàng đợi tức thì",
-    ],
-    icon: Music,
+    desc: "Nghe nhạc từ YouTube, Spotify, SoundCloud và Zing MP3 với độ trễ thấp, điều khiển hàng đợi trực tiếp trên tin nhắn.",
   },
   baobuakeo: {
     channel: "mini-game",
-    title: "Mini Game Nút Bấm Tức Thì",
-    desc: "Chơi Oẳn Tù Tì, Tung Xúc Xắc hay Xì Dách bằng nút bấm Discord Buttons. Bấm thử trực tiếp các nút bên cạnh để xem bot phản hồi ngay lập tức.",
-    highlights: [
-      "Thao tác một chạm, không cần nhớ nhiều cú pháp",
-      "Kết quả minh bạch và cập nhật trực tiếp trên tin nhắn",
-    ],
-    icon: Gamepad2,
+    title: "Mini Game Nút Bấm",
+    desc: "Chơi Oẳn Tù Tì, Tung Xúc Xắc hay Xì Dách ngay trên kênh chat bằng nút bấm tương tác, phản hồi tức thì.",
   },
   giveaway: {
     channel: "su-kien",
-    title: "Tạo Sự Kiện Giveaway Tự Động",
-    desc: "Tổ chức quay thưởng cho cộng đồng chỉ với một lệnh duy nhất. Bot tự động đếm ngược thời gian, thu thập danh sách vé và chọn người thắng công bằng.",
-    highlights: [
-      "Theo dõi số lượng vé tham gia theo thời gian thực",
-      "Công bố kết quả tự động ngay khi hết giờ",
-    ],
-    icon: Gift,
+    title: "Giveaway Tự Động",
+    desc: "Tổ chức quay thưởng với đồng hồ đếm ngược, tự động ghi nhận vé tham gia và chọn người thắng công bằng.",
   },
   warn: {
     channel: "nhat-ky-quan-tri",
-    title: "Kiểm Duyệt & Xử Lý Vi Phạm",
-    desc: "Ghi nhận cảnh cáo thành viên kèm lý do cụ thể. Quản trị viên có thể thao tác nâng mức phạt hoặc bỏ qua ngay trên thông báo kiểm duyệt.",
-    highlights: [
-      "Lưu lịch sử cảnh cáo rõ ràng cho từng thành viên",
-      "Tích hợp nút xử lý nhanh Mute 10 phút ngay tại chỗ",
-    ],
-    icon: ShieldAlert,
+    title: "Kiểm Duyệt Nhanh Chóng",
+    desc: "Cảnh cáo thành viên vi phạm kèm lý do rõ ràng, tích hợp nút thao tác phạt Mute 10 phút ngay tại chỗ.",
   },
 };
 
@@ -108,7 +78,7 @@ const DiscordChatCard = ({ item, channelName }) => {
   };
 
   return (
-    <div className="rounded-3xl border border-[#2b3040] bg-[#1E1F22] shadow-2xl shadow-black/40 overflow-hidden text-slate-200 font-sans">
+    <div className="rounded-2xl border border-white/[0.08] bg-[#1E1F22] shadow-2xl shadow-black/30 overflow-hidden text-slate-200 font-sans">
       {/* Discord Header Bar */}
       <div className="flex items-center justify-between px-4 py-3 bg-[#2B2D31] border-b border-black/25 select-none">
         <div className="flex items-center gap-2 min-w-0">
@@ -125,7 +95,7 @@ const DiscordChatCard = ({ item, channelName }) => {
       <div className="p-4 sm:p-5 space-y-4">
         {/* User Prompt */}
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center font-bold text-xs text-white shadow-md flex-shrink-0">
+          <div className="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-xs text-white flex-shrink-0">
             DP
           </div>
           <div className="flex-1 min-w-0">
@@ -133,7 +103,7 @@ const DiscordChatCard = ({ item, channelName }) => {
               <span className="font-semibold text-xs sm:text-sm text-white">DuyPhat</span>
               <span className="text-[11px] text-slate-400">Hôm nay lúc 09:30</span>
             </div>
-            <div className="mt-1 inline-block max-w-full break-all px-2.5 py-1 rounded-md bg-[#2B2D31] text-xs font-mono text-emerald-400 border border-slate-700/50">
+            <div className="mt-1 inline-block max-w-full break-all px-2.5 py-1 rounded-md bg-[#2B2D31] text-xs font-mono text-emerald-400 border border-white/[0.06]">
               {item.userPrompt}
             </div>
           </div>
@@ -141,7 +111,6 @@ const DiscordChatCard = ({ item, channelName }) => {
 
         {/* Bot Response */}
         <div className="flex items-start gap-3">
-          {/* Bot Avatar */}
           <div className="relative flex-shrink-0">
             <img
               src={logo}
@@ -151,7 +120,6 @@ const DiscordChatCard = ({ item, channelName }) => {
             <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#1E1F22]"></span>
           </div>
 
-          {/* Bot Message Body */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="font-semibold text-xs sm:text-sm text-emerald-400">DinoBot</span>
@@ -163,7 +131,7 @@ const DiscordChatCard = ({ item, channelName }) => {
 
             {/* Discord Rich Embed */}
             <div
-              className="rounded-xl bg-[#2B2D31] border-l-4 p-3.5 sm:p-4 shadow-lg space-y-3"
+              className="rounded-xl bg-[#2B2D31] border-l-4 p-3.5 sm:p-4 space-y-3"
               style={{ borderLeftColor: item.response.color }}
             >
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide block">
@@ -174,7 +142,6 @@ const DiscordChatCard = ({ item, channelName }) => {
                 {item.response.title}
               </h4>
 
-              {/* Embed Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {item.response.fields.map((field, idx) => (
                   <div
@@ -193,7 +160,6 @@ const DiscordChatCard = ({ item, channelName }) => {
                 ))}
               </div>
 
-              {/* Embed Footer */}
               <div className="pt-2 border-t border-white/5 text-[11px] text-slate-400">
                 <span>{item.response.footer}</span>
               </div>
@@ -207,7 +173,7 @@ const DiscordChatCard = ({ item, channelName }) => {
                     key={bIdx}
                     type="button"
                     onClick={() => handleInteractiveButtonClick(btn)}
-                    className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#4E5058] hover:bg-emerald-600 text-xs font-semibold text-white transition-colors duration-150 shadow-sm active:scale-95 cursor-pointer"
+                    className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[#4E5058] hover:bg-emerald-600 text-xs font-semibold text-white transition-colors duration-150 active:scale-95 cursor-pointer"
                   >
                     {btn}
                   </button>
@@ -246,31 +212,29 @@ const DiscordPreview = () => {
   ).filter(Boolean);
 
   return (
-    <div className="max-w-7xl mx-auto space-y-16 lg:space-y-24">
+    <div className="max-w-6xl mx-auto space-y-20 lg:space-y-24">
       {featuredItems.map((item, idx) => {
         const meta = SHOWCASE_DETAILS[item.id];
-        const Icon = meta.icon;
         const isReversed = idx % 2 === 1;
 
         return (
           <motion.div
             key={item.id}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.4 }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+            transition={{ duration: 0.35 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
           >
-            {/* Description Column */}
+            {/* Clean Concise Description Column (Jockie Music style) */}
             <div
-              className={`lg:col-span-5 space-y-5 order-1 ${
+              className={`lg:col-span-5 space-y-3 order-1 ${
                 isReversed ? "lg:order-2" : "lg:order-1"
               }`}
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#262a36] border border-white/[0.08] text-emerald-400 text-xs font-mono font-bold">
-                <Icon className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                <span>{item.title}</span>
-              </div>
+              <span className="text-sm font-mono font-bold text-emerald-400 block">
+                {item.title}
+              </span>
 
               <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
                 {meta.title}
@@ -279,20 +243,6 @@ const DiscordPreview = () => {
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
                 {meta.desc}
               </p>
-
-              <ul className="space-y-2.5 pt-1">
-                {meta.highlights.map((point, pIdx) => (
-                  <li
-                    key={pIdx}
-                    className="flex items-start gap-2.5 text-sm text-slate-200 font-medium"
-                  >
-                    <span className="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 flex-shrink-0 mt-0.5">
-                      <Check className="w-3 h-3" aria-hidden="true" />
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
             {/* Interactive Discord Card Column */}
