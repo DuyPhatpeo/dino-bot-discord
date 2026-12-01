@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BOT_LINKS, BOT_VERSION } from "../data/botData";
+import { BOT_LINKS } from "../data/botData";
 import { Github, MessageSquare } from "lucide-react";
 
 const logo = "/logo.png";
@@ -89,21 +89,18 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Row: Copyright, Version & Disclaimer */}
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span>© {new Date().getFullYear()} DinoBot. Phát triển bởi DuyPhat.</span>
-            <span className="text-slate-600" aria-hidden="true">•</span>
-            <Link
-              to="/versions"
+        {/* Bottom Row: Single-line Copyright */}
+        <div className="pt-6 text-center text-xs text-slate-400">
+          <p>
+            Copyright © {new Date().getFullYear()}{" "}
+            <a
+              href="https://github.com/DuyPhatpeo/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
             >
-              v{BOT_VERSION}
-            </Link>
-          </div>
-
-          <p>
-            Dự án độc lập, không liên kết chính thức với Discord Inc.
+              DinoPeo
+            </a>
           </p>
         </div>
       </div>
