@@ -23,7 +23,7 @@
 Hệ thống được thiết kế dạng module với **34 Slash Commands (/)** chia thành 5 chuyên mục chính:
 
 ### 🎵 Âm Nhạc Đa Nền Tảng (Music - 7 lệnh)
-* `/play`: Phát nhạc từ YouTube, Spotify, SoundCloud, Zing MP3, Apple Music hoặc tìm kiếm theo từ khóa.
+* `/play`: Phát nhạc từ YouTube, Spotify, SoundCloud, Zing MP3, Apple Music, NhacCuaTui hoặc link audio trực tiếp.
 * `/pause`: Tạm dừng bài hát đang phát trong kênh thoại.
 * `/resume`: Tiếp tục phát bài hát đang tạm dừng.
 * `/skip`: Bỏ qua bài hát hiện tại và phát bài tiếp theo trong hàng đợi.
@@ -35,7 +35,7 @@ Hệ thống được thiết kế dạng module với **34 Slash Commands (/)**
 * `/ban`: Cấm thành viên vi phạm khỏi máy chủ kèm lý do.
 * `/unban`: Gỡ cấm (Unban) thành viên bằng User ID.
 * `/kick`: Trục xuất thành viên ra khỏi máy chủ.
-* `/mute`: Tạm khóa chat (Timeout) thành viên trong khoảng thời gian chỉ định (1m, 1h, 1d,...).
+* `/mute`: Tạm khóa chat (Timeout) thành viên theo số phút chỉ định.
 * `/unmute`: Gỡ phạt timeout cho thành viên.
 * `/warn`: Cảnh cáo thành viên vi phạm nội quy kèm ghi chú lý do.
 * `/clear`: Xóa nhanh số lượng tin nhắn chỉ định trong kênh chat (1 - 100 tin nhắn).
@@ -43,24 +43,24 @@ Hệ thống được thiết kế dạng module với **34 Slash Commands (/)**
 * `/unlock`: Mở khóa lại kênh chat cho thành viên trò chuyện.
 * `/slowmode`: Cài đặt thời gian giãn cách gửi tin nhắn cho kênh chat.
 * `/addrole`: Gán vai trò mới cho thành viên trong máy chủ.
-* `/nickname`: Đổi biệt danh hoặc đặt lại biệt danh gốc cho thành viên.
-* `/setwelcome`: Cài đặt kênh tự động gửi tin nhắn chào mừng thành viên mới gia nhập.
-* `/settempvoice`: Cài đặt kênh kích hoạt tạo phòng Voice tự động (Join-to-Create).
+* `/nickname`: Đổi biệt hiệu mới cho thành viên trong máy chủ.
+* `/setwelcome`: Cài đặt hoặc tắt kênh tự động gửi tin nhắn chào mừng thành viên mới gia nhập.
+* `/settempvoice`: Cài đặt hoặc tắt kênh kích hoạt tạo phòng Voice tự động (Join-to-Create).
 
 ### 🎲 Mini Games & Giải Trí (Fun - 5 lệnh)
-* `/blackjack`: Chơi Xì Dách (Blackjack 21 điểm) đối đầu bot với nút bấm Hit, Stand, Double Down trực quan.
+* `/blackjack`: Chơi Xì Dách (Blackjack 21 điểm) đối đầu bot với 2 nút bấm Rút bài và Dằn.
 * `/baobuakeo`: Chơi Oẳn Tù Tì (Kéo - Búa - Bao) bằng nút bấm thời gian thực.
-* `/giveaway`: Tạo sự kiện tặng quà cộng đồng có đồng hồ đếm ngược và chọn người trúng giải ngẫu nhiên.
-* `/roll`: Tung xúc xắc ngẫu nhiên với tùy chọn số lượng xúc xắc và số mặt.
-* `/random`: Quay số may mắn hoặc chọn ngẫu nhiên trong khoảng chỉ định.
+* `/giveaway`: Tạo sự kiện tặng quà cộng đồng có đếm ngược và tự động chọn 1 người trúng giải.
+* `/roll`: Tung xúc xắc ngẫu nhiên với tùy chọn số lượng xúc xắc và số mặt (kèm nút đổ lại).
+* `/random`: Quay số ngẫu nhiên trong khoảng min đến max chỉ định.
 
 ### 🛠️ Tiện Ích & Thăm Dò (Utility - 6 lệnh)
-* `/help`: Hiển thị danh sách toàn bộ 34 lệnh phân theo 5 chuyên mục kèm hướng dẫn chi tiết.
-* `/poll`: Tạo cuộc thăm dò ý kiến với các nút bấm bình chọn trực tiếp.
+* `/help`: Hiển thị danh sách toàn bộ 34 lệnh phân theo nhóm kèm mô tả.
+* `/poll`: Tạo cuộc thăm dò bình chọn ý kiến (2-5 lựa chọn) với các nút bấm trực tiếp.
 * `/remindme`: Đặt lịch hẹn giờ để bot nhắc nhở công việc quan trọng.
 * `/serverinfo`: Xem thông tin chi tiết, số lượng thành viên, kênh và thống kê máy chủ.
 * `/userinfo`: Xem hồ sơ người dùng, ngày tạo tài khoản, ngày tham gia và danh sách vai trò.
-* `/avatar`: Lấy ảnh đại diện kích thước gốc độ phân giải cao của thành viên hoặc server.
+* `/avatar`: Lấy ảnh đại diện kích thước gốc độ phân giải cao của thành viên.
 
 ### 💬 Lệnh Cơ Bản (Slash - 2 lệnh)
 * `/ping`: Đo độ trễ (latency) WebSocket API của bot.
@@ -100,8 +100,8 @@ dino-bot-discord/
 ├── web/                     # DinoBot Web Landing Page (React 19 + Vite + Tailwind v4)
 │   ├── src/
 │   │   ├── components/      # UI components (Hero, Features, Commands, Simulator, Navbar, Footer)
-│   │   ├── data/            # botData.js (34 lệnh, stats, version v1.0.0, FAQs)
-│   │   ├── pages/           # HomePage, FeaturesPage, CommandsPage, FaqPage
+│   │   ├── data/            # botData.js (34 lệnh, version v1.2.0, FAQs)
+│   │   ├── pages/           # HomePage, FeaturesPage, CommandsPage, FaqPage, VersionsPage
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── public/              # Logo và static assets
@@ -122,10 +122,10 @@ dino-bot-discord/
 ### 2. Clone dự án và cài đặt Dependencies
 ```bash
 # Clone repository
-git clone https://github.com/DuyPhatpeo/DinoBotDiscord.git
+git clone https://github.com/DuyPhatpeo/dino-bot-discord.git
 
 # Di chuyển vào thư mục dự án
-cd DinoBotDiscord
+cd dino-bot-discord
 
 # Cài đặt toàn bộ dependencies cho cả bot và web (Workspaces)
 npm install
@@ -199,46 +199,45 @@ npm run web:preview
 
 ## 📜 Lịch Sử Phiên Bản (Changelog)
 
-### 🎵 v1.2.0 — Bản Cập Nhật Âm Nhạc & Monorepo (Hiện tại - 34 Lệnh)
+### 🎵 v1.2.0 — Bản Cập Nhật Âm Nhạc & Monorepo (11/2026 - 34 Lệnh)
 * **Hệ thống Phát Nhạc Đa Nền Tảng (Music Player - 7 lệnh mới):**
-  * Tích hợp `@discordjs/voice`, `@distube/ytdl-core`, `ffmpeg-static` phát nhạc trực tiếp trong kênh thoại voice.
-  * Hỗ trợ phát nhạc từ YouTube, Spotify, SoundCloud, Zing MP3, Apple Music qua tìm kiếm từ khóa hoặc đường link.
-  * Trọn bộ 7 lệnh điều khiển âm nhạc: `/play`, `/pause`, `/resume`, `/skip`, `/stop`, `/queue`, `/list`.
+  * Tích hợp `@discordjs/voice`, `@distube/ytdl-core`, `ffmpeg-static` phát nhạc trực tiếp trong kênh thoại.
+  * Hỗ trợ phát nhạc từ YouTube, Spotify, SoundCloud, Zing MP3, Apple Music, NhacCuaTui và link audio trực tiếp.
+  * Trọn bộ 7 lệnh điều khiển âm nhạc: `/play`, `/pause`, `/resume`, `/skip`, `/stop`, `/queue`, `/list` kèm nút bấm điều khiển và phân trang hàng đợi.
 * **Kiến trúc Monorepo:**
-  * Tách biệt rõ ràng thành hai package độc lập `bot/` và `web/` được quản lý tập trung qua npm workspaces.
+  * Tách biệt hai workspace `bot/` và `web/` quản lý tập trung qua npm workspaces.
 * **Ra mắt DinoBot Web:**
-  * Website chính thức [dinobotvn.vercel.app](https://dinobotvn.vercel.app/) tra cứu tương tác 34 lệnh, Discord Message Simulator trực quan.
+  * Website chính thức [dinobotvn.vercel.app](https://dinobotvn.vercel.app/) tra cứu 34 lệnh và giả lập tin nhắn Discord tương tác.
 
-### 🛡️ v1.1.1 — Bản Cập Nhật Quản Trị Nâng Cao & Temp Voice (27 Lệnh)
+### 🛡️ v1.1.1 — Bản Cập Nhật Quản Trị Nâng Cao & Temp Voice (09/2026 - 27 Lệnh)
 * **Quản trị & Kiểm soát kênh (Bổ sung 6 lệnh mới):**
-  * `/settempvoice`: Tự động tạo phòng thoại Voice tạm thời khi có người vào và tự dọn dẹp xóa kênh khi trống (Join-to-Create).
+  * `/settempvoice`: Tự động tạo phòng thoại Voice tạm thời khi có người vào và tự xóa kênh khi trống (Join-to-Create).
   * `/setwelcome`: Cài đặt kênh tự động gửi tin nhắn chào mừng thành viên mới gia nhập.
   * `/unban`: Gỡ cấm thành viên khỏi máy chủ bằng User ID.
-  * `/lock` & `/unlock`: Khóa kênh và mở khóa kênh chat nhanh chóng khi có sự cố.
+  * `/lock` & `/unlock`: Khóa và mở khóa kênh chat nhanh chóng.
   * `/slowmode`: Cài đặt thời gian giãn cách gửi tin nhắn cho kênh.
 * **Tối ưu giao diện & hệ thống:**
-  * Chuẩn hóa thông số `/serverinfo` chi tiết: số lượng người thật và bot, danh mục kênh, boost tier.
-  * Tinh giản giao diện Discord Embeds, loại bỏ icon rườm rà.
+  * Bổ sung thống kê chi tiết vào `/serverinfo` (người thật, bot, danh mục kênh, boost tier) và tối ưu giao diện Discord Embeds.
 
-### 🎮 v1.1.0 — Bản Cập Nhật Mini Games & Nút Bấm Tương Tác (21 Lệnh)
-* **Trò chơi nút bấm thời gian thực & Tiện ích (Bổ sung 4 lệnh mới):**
-  * `/blackjack`: Game Xì Dách (21 điểm) đối đầu bot với nút bấm Hit, Stand, Double Down tương tác trực tiếp.
-  * `/poll`: Tạo cuộc thăm dò bình chọn ý kiến với các nút bấm trực tiếp.
+### 🎮 v1.1.0 — Bản Cập Nhật Mini Games & Nút Bấm Tương Tác (09/2026 - 21 Lệnh)
+* **Trò chơi nút bấm & Tiện ích (Bổ sung 4 lệnh mới):**
+  * `/blackjack`: Game Xì Dách (21 điểm) đối đầu bot với 2 nút bấm Rút bài và Dằn.
+  * `/poll`: Tạo cuộc thăm dò bình chọn ý kiến (2-5 lựa chọn) với nút bấm trực tiếp.
   * `/remindme`: Đặt lịch hẹn giờ để bot nhắc nhở công việc quan trọng.
   * `/userinfo`: Xem hồ sơ chi tiết, ngày tham gia Discord và danh sách vai trò của thành viên.
 * **Nâng cấp tương tác & Sửa lỗi:**
-  * Nâng cấp `/baobuakeo`: Tích hợp các nút bấm Búa, Kéo, Bao có emoji trực quan 1-click.
-  * Nâng cấp `/roll`: Cho phép tùy chọn số lượng xúc xắc và số mặt.
-  * Nâng cấp `/giveaway`: Công bố người trúng giải bằng tin nhắn mới trong kênh, nút bấm nhận vé chống spam.
-  * Khắc phục triệt để lỗi crash do trùng lặp phản hồi tương tác (duplicate interaction acknowledgements) trong `buttonHandler.js`.
+  * Nâng cấp `/baobuakeo`: Tích hợp 3 nút bấm Búa, Kéo, Bao.
+  * Nâng cấp `/roll`: Tùy chọn số lượng xúc xắc, số mặt và nút đổ lại.
+  * Nâng cấp `/giveaway`: Công bố người trúng giải bằng tin nhắn mới trong kênh.
+  * Khắc phục lỗi crash trùng lặp phản hồi tương tác trong `buttonHandler.js`.
 
-### 📦 v1.0.0 — Bản Phát Hành Nền Tảng (Foundation Release - 17 Lệnh)
+### 📦 v1.0.0 — Bản Phát Hành Nền Tảng (08/2025 - 17 Lệnh)
 * Khởi chạy Discord Bot sử dụng Node.js và Discord.js v14 với hệ thống Slash Commands (`/`).
 * **8 lệnh Quản trị cơ bản:** `/ban`, `/kick`, `/mute`, `/unmute`, `/warn`, `/clear`, `/addrole`, `/nickname`.
-* **4 lệnh Trò chơi ban đầu:** `/baobuakeo`, `/giveaway`, `/random`, `/roll`.
+* **4 lệnh Giải trí & Sự kiện:** `/baobuakeo`, `/giveaway`, `/random`, `/roll`.
 * **3 lệnh Tiện ích ban đầu:** `/avatar`, `/help`, `/serverinfo`.
-* **2 lệnh Cơ bản:** `/ping`, `/say`.
-* Tích hợp Express keep-alive web server phục vụ việc hosting 24/7 trên Render.
+* **2 lệnh Hệ thống:** `/ping`, `/say`.
+* Tích hợp Express keep-alive web server phục vụ hosting 24/7 trên Render.
 
 ---
 

@@ -10,9 +10,9 @@ export const VERSION_HISTORY = [
     current: true,
     features: [
       "Trình phát nhạc đa nền tảng (7 lệnh): /play, /pause, /resume, /skip, /stop, /queue, /list",
-      "Nguồn nhạc hỗ trợ: YouTube, Spotify, SoundCloud, Zing MP3, Apple Music",
-      "Tái cấu trúc kiến trúc Monorepo (bot và web)",
-      "Ra mắt DinoBot Web (dinobotvn.vercel.app) tra cứu lệnh và giả lập Discord",
+      "Hỗ trợ nguồn nhạc: YouTube, Spotify, SoundCloud, Zing MP3, Apple Music, NhacCuaTui và link audio trực tiếp",
+      "Nút bấm điều khiển nhạc (lùi, phát/tạm dừng, bỏ qua, danh sách) và phân trang hàng đợi",
+      "Tách kiến trúc Monorepo (bot và web) và ra mắt DinoBot Web (dinobotvn.vercel.app)",
     ],
   },
   {
@@ -21,10 +21,9 @@ export const VERSION_HISTORY = [
     date: "09/2026",
     totalCommands: 27,
     features: [
-      "Tạo phòng thoại tự động: /settempvoice (Join-to-Create Voice)",
-      "Kênh chào mừng thành viên mới: /setwelcome",
-      "Bộ công cụ kiểm soát kênh chat: /lock, /unlock, /slowmode",
-      "Gỡ cấm thành viên theo ID: /unban",
+      "Phòng thoại tự động (Join-to-Create): /settempvoice",
+      "Tự động gửi tin nhắn chào mừng thành viên mới: /setwelcome",
+      "Quản lý kênh chat và gỡ cấm: /lock, /unlock, /slowmode, /unban",
       "Bổ sung chi tiết thống kê vào /serverinfo và tối ưu giao diện Embeds",
     ],
   },
@@ -34,23 +33,23 @@ export const VERSION_HISTORY = [
     date: "09/2026",
     totalCommands: 21,
     features: [
-      "Game Xì Dách 21 điểm: /blackjack nút bấm thời gian thực (Hit, Stand, Double Down)",
-      "Lệnh tiện ích mới: /poll (bình chọn), /remindme (nhắc việc), /userinfo (tra cứu hồ sơ)",
+      "Mini game Xì Dách 21 điểm: /blackjack với 2 nút bấm Rút bài và Dằn",
+      "Lệnh tiện ích mới: /poll (bình chọn), /remindme (nhắc việc), /userinfo (hồ sơ thành viên)",
       "Nâng cấp /baobuakeo sang 3 nút bấm Búa, Kéo, Bao",
-      "Nâng cấp /roll xúc xắc đa diện và /giveaway thông báo kênh riêng",
-      "Sửa lỗi crash duplicate interaction trong buttonHandler",
+      "Nâng cấp /roll chọn số xúc xắc, số mặt, nút đổ lại và /giveaway công bố kết quả riêng",
+      "Sửa lỗi trùng lặp phản hồi nút bấm trong buttonHandler",
     ],
   },
   {
     version: "1.0.0",
     name: "Bản Phát Hành Nền Tảng",
-    date: "03/2026",
+    date: "08/2025",
     totalCommands: 17,
     features: [
-      "Khởi chạy Discord Bot sử dụng Discord.js v14 và Slash Commands (/)",
+      "Khởi chạy Discord Bot bằng Node.js và Discord.js v14 với Slash Commands (/)",
       "8 lệnh quản trị cơ bản: /ban, /kick, /mute, /unmute, /warn, /clear, /addrole, /nickname",
-      "4 lệnh trò chơi ban đầu: /baobuakeo, /giveaway, /random, /roll",
-      "5 lệnh tiện ích và cơ bản: /avatar, /serverinfo, /help, /ping, /say",
+      "4 lệnh giải trí & sự kiện: /baobuakeo, /giveaway, /random, /roll",
+      "5 lệnh tiện ích & hệ thống: /avatar, /serverinfo, /help, /ping, /say",
       "Tích hợp Express keep-alive web server chạy 24/7 trên Render",
     ],
   },
@@ -59,8 +58,8 @@ export const VERSION_HISTORY = [
 export const BOT_LINKS = {
   invite: "https://discord.com/oauth2/authorize?client_id=1382559506885775360",
   support: "https://discord.gg/p3d7859xFF",
-  github: "https://github.com/DuyPhatpeo/DinoBotDiscord",
-  repo: "https://github.com/DuyPhatpeo/DinoBotDiscord",
+  github: "https://github.com/DuyPhatpeo/dino-bot-discord",
+  repo: "https://github.com/DuyPhatpeo/dino-bot-discord",
 };
 
 export const BOT_STATS = [
@@ -133,12 +132,12 @@ export const FEATURE_MODULES = [
   {
     id: "giveaway",
     title: "Giveaway Tự Động",
-    desc: "Tạo sự kiện tặng quà cộng đồng với nút bấm tham gia và đồng hồ đếm ngược minh bạch.",
+    desc: "Tạo sự kiện tặng quà cộng đồng với nút bấm tham gia và đếm ngược theo giây.",
     bullets: [
       "Khởi tạo sự kiện tức thì: /giveaway",
-      "Tự động chọn ngẫu nhiên người trúng giải",
-      "Nút tham gia 1-click chống spam",
-      "Embed trực quan có đếm ngược thời gian",
+      "Nút Tham gia và xem Danh sách trực tiếp",
+      "Tự động chọn ngẫu nhiên 1 người trúng giải khi hết giờ",
+      "Thông báo kết quả minh bạch trong kênh chat",
     ],
     iconName: "Sparkles",
     borderGlow: "hover:border-amber-500/40",
@@ -177,11 +176,11 @@ export const COMMANDS_DATA = [
   // ==========================================
   {
     name: "/play",
-    syntax: "/play [link_or_query]",
+    syntax: "/play [query]",
     category: "music",
     categoryLabel: "Âm nhạc",
     role: "Mọi người",
-    desc: "Phát nhạc từ YouTube, Spotify, SoundCloud, Zing MP3 hoặc tìm kiếm theo từ khóa.",
+    desc: "Phát nhạc từ YouTube, Spotify, SoundCloud, Zing MP3, Apple Music, NhacCuaTui hoặc link nhạc trực tiếp.",
     example: "/play Về Đi Em Trúc Nhân",
   },
   {
@@ -244,7 +243,7 @@ export const COMMANDS_DATA = [
   // ==========================================
   {
     name: "/ban",
-    syntax: "/ban [user] [reason?]",
+    syntax: "/ban [target] [reason?]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Admin",
@@ -253,7 +252,7 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/unban",
-    syntax: "/unban [user_id]",
+    syntax: "/unban [user_id] [reason?]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Admin",
@@ -262,7 +261,7 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/kick",
-    syntax: "/kick [user] [reason?]",
+    syntax: "/kick [target] [reason?]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Moderator",
@@ -271,16 +270,16 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/mute",
-    syntax: "/mute [user] [duration] [reason?]",
+    syntax: "/mute [target] [minutes] [reason?]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Moderator",
-    desc: "Tắt tiếng (timeout) thành viên trong khoảng thời gian chỉ định.",
-    example: "/mute @User 10m Vi phạm lần 1",
+    desc: "Tắt tiếng (timeout) thành viên trong số phút chỉ định.",
+    example: "/mute target:@User minutes:10",
   },
   {
     name: "/unmute",
-    syntax: "/unmute [user]",
+    syntax: "/unmute [target]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Moderator",
@@ -289,7 +288,7 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/warn",
-    syntax: "/warn [user] [reason]",
+    syntax: "/warn [target] [reason?]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Moderator",
@@ -307,7 +306,7 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/lock",
-    syntax: "/lock [channel?]",
+    syntax: "/lock [channel?] [reason?]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Moderator",
@@ -316,7 +315,7 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/unlock",
-    syntax: "/unlock [channel?]",
+    syntax: "/unlock [channel?] [reason?]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Moderator",
@@ -325,7 +324,7 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/slowmode",
-    syntax: "/slowmode [seconds]",
+    syntax: "/slowmode [seconds] [channel?]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Moderator",
@@ -334,7 +333,7 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/addrole",
-    syntax: "/addrole [user] [role]",
+    syntax: "/addrole [target] [role]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Admin",
@@ -343,29 +342,29 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/nickname",
-    syntax: "/nickname [user] [nickname?]",
+    syntax: "/nickname [target] [nickname]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Moderator",
-    desc: "Đổi biệt danh hoặc đặt lại biệt danh gốc cho thành viên.",
+    desc: "Đổi biệt hiệu mới cho thành viên trong máy chủ.",
     example: "/nickname @User DinoKhungLong",
   },
   {
     name: "/settempvoice",
-    syntax: "/settempvoice [channel?] [enabled?]",
+    syntax: "/settempvoice [channel?] [disable?]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Admin",
-    desc: "Cài đặt kênh tạo phòng thoại tự động (Join-to-Create Voice).",
+    desc: "Cài đặt hoặc tắt kênh tạo phòng thoại tự động (Join-to-Create Voice).",
     example: "/settempvoice channel:#Tao-Phong",
   },
   {
     name: "/setwelcome",
-    syntax: "/setwelcome [channel?] [enabled?]",
+    syntax: "/setwelcome [channel?] [disable?]",
     category: "moderation",
     categoryLabel: "Quản trị",
     role: "Admin",
-    desc: "Cài đặt kênh tự động gửi tin nhắn chào mừng thành viên mới gia nhập.",
+    desc: "Cài đặt hoặc tắt kênh tự động gửi tin nhắn chào mừng thành viên mới.",
     example: "/setwelcome channel:#chao-mung",
   },
 
@@ -383,12 +382,12 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/blackjack",
-    syntax: "/blackjack [bet?]",
+    syntax: "/blackjack",
     category: "fun",
     categoryLabel: "Mini Games",
     role: "Mọi người",
-    desc: "Chơi Xì Dách (Blackjack) kịch tính đối đầu DinoBot với nút Hit, Stand, Double Down.",
-    example: "/blackjack 50",
+    desc: "Chơi Xì Dách (Blackjack) nhanh đối đầu DinoBot với nút Rút bài và Dằn.",
+    example: "/blackjack",
   },
   {
     name: "/roll",
@@ -410,10 +409,10 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/giveaway",
-    syntax: "/giveaway [prize] [duration] [winners?]",
+    syntax: "/giveaway [prize] [duration]",
     category: "fun",
     categoryLabel: "Mini Games",
-    role: "Admin",
+    role: "Mọi người",
     desc: "Tạo sự kiện Giveaway đếm ngược và tự động chọn người trúng giải công bằng.",
     example: "/giveaway prize:Nitro duration:60",
   },
@@ -423,30 +422,30 @@ export const COMMANDS_DATA = [
   // ==========================================
   {
     name: "/help",
-    syntax: "/help [category?]",
+    syntax: "/help",
     category: "utility",
     categoryLabel: "Tiện ích",
     role: "Mọi người",
-    desc: "Xem danh sách toàn bộ 34 lệnh phân theo 5 chuyên mục kèm hướng dẫn.",
+    desc: "Xem danh sách toàn bộ 34 lệnh phân theo nhóm kèm mô tả.",
     example: "/help",
   },
   {
     name: "/poll",
-    syntax: "/poll [question] [options...]",
+    syntax: "/poll [question] [option1] [option2] [option3-5?]",
     category: "utility",
     categoryLabel: "Tiện ích",
     role: "Mọi người",
-    desc: "Tạo cuộc thăm dò bình chọn ý kiến với các nút bấm trực tiếp.",
-    example: "/poll Bạn thích nhạc gì? Pop, Rock, EDM",
+    desc: "Tạo cuộc thăm dò bình chọn ý kiến (2-5 lựa chọn) với các nút bấm trực tiếp.",
+    example: "/poll question:Nhạc hay? option1:Pop option2:EDM",
   },
   {
     name: "/remindme",
-    syntax: "/remindme [time] [task]",
+    syntax: "/remindme [time] [message]",
     category: "utility",
     categoryLabel: "Tiện ích",
     role: "Mọi người",
     desc: "Đặt lịch hẹn giờ để bot nhắc nhở công việc quan trọng.",
-    example: "/remindme 30m Vào học bài",
+    example: "/remindme time:30m message:Vào học bài",
   },
   {
     name: "/serverinfo",
@@ -459,7 +458,7 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/userinfo",
-    syntax: "/userinfo [user?]",
+    syntax: "/userinfo [target?]",
     category: "utility",
     categoryLabel: "Tiện ích",
     role: "Mọi người",
@@ -468,7 +467,7 @@ export const COMMANDS_DATA = [
   },
   {
     name: "/avatar",
-    syntax: "/avatar [user?]",
+    syntax: "/avatar [target?]",
     category: "utility",
     categoryLabel: "Tiện ích",
     role: "Mọi người",
@@ -489,7 +488,7 @@ export const COMMANDS_DATA = [
     syntax: "/say [message]",
     category: "utility",
     categoryLabel: "Tiện ích",
-    role: "Moderator",
+    role: "Mọi người",
     desc: "Gửi thông điệp dưới danh nghĩa DinoBot trong kênh chat hiện tại.",
     example: "/say Chúc mọi người một ngày tốt lành!",
   },
@@ -498,7 +497,7 @@ export const COMMANDS_DATA = [
 export const FAQ_DATA = [
   {
     q: "DinoBot có thể phát nhạc từ những nền tảng nào?",
-    a: "DinoBot hỗ trợ phát trực tiếp từ YouTube (bài hát hoặc playlist), Spotify (track, album, playlist), SoundCloud, Zing MP3, Apple Music và NhacCuaTui.",
+    a: "DinoBot hỗ trợ phát trực tiếp từ YouTube (bài hát, playlist, Mix), Spotify (bài hát, album, playlist), SoundCloud, Zing MP3, Apple Music, NhacCuaTui và link audio trực tiếp.",
   },
   {
     q: "DinoBot có hỗ trợ các lệnh Slash (/) mới nhất không?",
@@ -506,7 +505,7 @@ export const FAQ_DATA = [
   },
   {
     q: "Trò chơi Xì Dách (/blackjack) và Oẳn Tù Tì (/baobuakeo) hoạt động ra sao?",
-    a: "Bot xuất hiện kèm các nút bấm tương tác thời gian thực (Hit, Stand, Double Down hoặc Búa, Kéo, Bao). Bạn chỉ cần click nút để chơi ngay lập tức.",
+    a: "Bot hiển thị các nút bấm tương tác trực tiếp (Rút bài, Dằn đối với Xì Dách hoặc Búa, Kéo, Bao đối với Oẳn Tù Tì). Bạn chỉ cần bấm nút để chơi ngay lập tức.",
   },
   {
     q: "Làm sao để thiết lập phòng thoại tự động (Join-to-Create)?",
@@ -514,11 +513,11 @@ export const FAQ_DATA = [
   },
   {
     q: "Mã nguồn bot có mở trên GitHub không?",
-    a: "Có, mã nguồn được phát triển công khai tại DuyPhatpeo/DinoBotDiscord trên GitHub.",
+    a: "Có, mã nguồn được phát triển công khai tại DuyPhatpeo/dino-bot-discord trên GitHub.",
   },
   {
     q: "Gặp sự cố thì liên hệ hỗ trợ ở đâu?",
-    a: "Bạn có thể tham gia Server Discord Hỗ Trợ tại discord.gg/p3d7859xFF để được trợ giúp 24/7.",
+    a: "Bạn có thể tham gia Server Discord Hỗ Trợ tại discord.gg/p3d7859xFF để được trợ giúp.",
   },
 ];
 

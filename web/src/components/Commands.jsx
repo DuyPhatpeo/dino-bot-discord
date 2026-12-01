@@ -47,7 +47,7 @@ const Commands = () => {
             Tra Cứu Lệnh <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">DinoBot</span>
           </h2>
           <p className="text-slate-300 text-sm sm:text-base">
-            Hỗ trợ đầy đủ Slash Command (/) và Prefix (!). Bấm nút để sao chép cú pháp.
+            Toàn bộ 34 lệnh sử dụng Discord Slash Commands (/). Bấm nút để sao chép cú pháp.
           </p>
         </div>
 
@@ -59,8 +59,8 @@ const Commands = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm lệnh (vd: ban, roll, rps)..."
-              className="w-full pl-10 pr-3.5 py-3 rounded-2xl bg-[#202430] border border-[#2b3040] text-xs sm:text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-emerald-500/80 transition-all shadow-sm"
+              placeholder="Tìm lệnh (vd: play, ban, blackjack)..."
+              className="w-full pl-10 pr-3.5 py-3 rounded-2xl bg-[#262a36] border border-white/[0.08] text-xs sm:text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-emerald-500/80 transition-all shadow-sm"
             />
           </div>
 
