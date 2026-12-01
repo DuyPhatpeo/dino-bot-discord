@@ -1,62 +1,40 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { BOT_LINKS } from "../data/botData";
-import { UserPlus } from "lucide-react";
 
-const logo = "/logo.png";
-
+/**
+ * Full-width MEE6-inspired bottom CTA band styled in DinoBot Emerald.
+ */
 const CtaSection = () => {
   return (
-    <section className="py-20 px-4 sm:px-6 relative z-10 overflow-hidden">
-      <div className="max-w-5xl mx-auto relative">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <section
+      className="w-full py-12 sm:py-16 px-4 sm:px-6 relative z-10"
+      style={{
+        background:
+          "linear-gradient(135deg, #047857 0%, #059669 50%, #0d9488 100%)",
+      }}
+    >
+      <div className="max-w-3xl mx-auto flex flex-col items-center text-center gap-6">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
+          Xây dựng máy chủ Discord tốt nhất miễn phí
+        </h2>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative rounded-3xl border border-emerald-500/30 bg-gradient-to-b from-[#202430] to-[#1a1d26] p-8 sm:p-14 text-center backdrop-blur-2xl shadow-2xl shadow-emerald-950/20 overflow-hidden"
+        <a
+          href={BOT_LINKS.invite}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full max-w-2xl min-h-[48px] px-6 py-3 rounded-lg bg-white hover:bg-emerald-50 text-slate-900 font-semibold text-sm sm:text-base shadow-lg shadow-black/15 hover:shadow-xl transition-all duration-150 flex items-center justify-center gap-2.5 cursor-pointer"
         >
-          {/* Logo */}
-          <div className="mb-6">
-            <img
-              src={logo}
-              alt="DinoBot Logo"
-              className="w-16 h-16 sm:w-20 sm:h-20 mx-auto object-contain"
-            />
-          </div>
-
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4 max-w-2xl mx-auto leading-tight">
-            Sẵn Sàng Nâng Cấp Máy Chủ Cùng DinoBot?
-          </h2>
-
-          <p className="text-slate-300 text-sm sm:text-lg max-w-lg mx-auto mb-8 leading-relaxed">
-            Thêm bot vào máy chủ hoàn toàn miễn phí. Không cần cấu hình web rườm rà, sử dụng ngay lập tức bằng Slash Commands.
-          </p>
-
-          {/* Single Focused Primary CTA */}
-          <div className="flex flex-col items-center gap-4">
-            <a
-              href={BOT_LINKS.invite}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 min-h-[48px] px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base uppercase tracking-wider shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-[1.03] transition-all cursor-pointer"
-            >
-              <UserPlus className="w-5 h-5 text-slate-950" aria-hidden="true" />
-              <span>Thêm DinoBot Vào Discord</span>
-            </a>
-
-            <a
-              href={BOT_LINKS.support}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs sm:text-sm font-medium text-slate-400 hover:text-emerald-400 transition-colors"
-            >
-              Cần trợ giúp? Tham gia máy chủ hỗ trợ →
-            </a>
-          </div>
-        </motion.div>
+          {/* Official Discord Mark */}
+          <svg
+            className="w-5 h-5 text-[#5865F2] flex-shrink-0"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z" />
+          </svg>
+          <span>Thêm vào Discord</span>
+        </a>
       </div>
     </section>
   );

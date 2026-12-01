@@ -19,7 +19,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#12141a] text-slate-300 relative z-10">
+    <footer className="border-t border-white/[0.08] bg-[#171922] text-slate-300 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
         {/* Top Row: Brand on left, Navigation & Socials on right */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-8 border-b border-white/[0.08]">

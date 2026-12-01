@@ -1,16 +1,13 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
 import Stats from "../components/Stats";
 import DiscordPreview from "../components/DiscordPreview";
-import QuickStart from "../components/QuickStart";
 import CtaSection from "../components/CtaSection";
-import { ArrowRight } from "lucide-react";
 
 const HomePage = () => {
   return (
     <div>
-      {/* 1. Hero Banner (Focused MEE6-style: Headline + 2 Actions + Mascot) */}
+      {/* 1. Green Emerald Hero Banner fading into Gray Body */}
       <Hero />
 
       {/* 2. Key Stats Strip */}
@@ -28,25 +25,9 @@ const HomePage = () => {
         </div>
 
         <DiscordPreview />
-
-        <div className="mt-14 text-center">
-          <Link
-            to="/commands"
-            className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-emerald-400 hover:text-emerald-300 transition-colors group"
-          >
-            <span>Xem toàn bộ 34 lệnh của DinoBot</span>
-            <ArrowRight
-              className="w-4 h-4 group-hover:translate-x-1 transition-transform"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
       </section>
 
-      {/* 4. Simple 3-Step Setup */}
-      <QuickStart />
-
-      {/* 5. Bottom Conversion Banner (Single Primary CTA) */}
+      {/* 4. Full-width Emerald CTA Banner right above Footer */}
       <CtaSection />
     </div>
   );

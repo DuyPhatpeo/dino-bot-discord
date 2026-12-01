@@ -267,7 +267,7 @@ const DiscordPreview = () => {
                 isReversed ? "lg:order-2" : "lg:order-1"
               }`}
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#202430] border border-[#2b3040] text-emerald-400 text-xs font-mono font-bold">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#262a36] border border-white/[0.08] text-emerald-400 text-xs font-mono font-bold">
                 <Icon className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
                 <span>{item.title}</span>
               </div>

@@ -7,9 +7,12 @@ colors:
   primary-glow: "#34d399"
   secondary: "#5865f2"
   secondary-hover: "#4752c4"
-  neutral-bg: "#171a21"
-  neutral-surface: "#202430"
-  neutral-surface-subtle: "#282d3d"
+  neutral-bg: "#1e212b"
+  neutral-surface: "#262a36"
+  neutral-surface-subtle: "#2f3444"
+  banner-green-start: "#064e3b"
+  banner-green-mid: "#047857"
+  cta-band-green: "#059669"
   neutral-border: "rgba(255, 255, 255, 0.08)"
   neutral-border-solid: "#2b3040"
   text-primary: "#ffffff"
@@ -88,11 +91,12 @@ Hệ thống thiết kế của **DinoBot Discord** được xây dựng dựa t
 
 ## Colors
 
-Bảng màu mang phong cách **Gaming Dark Slate**:
-- **Canvas Nền (`#171a21`)**: Nền slate trầm, không bị đen tuyệt đối, giúp giảm mỏi mắt và tạo độ tương phản cao với các khối nội dung.
-- **Bề Mặt Container (`#202430`)**: Nền card nổi bật nhẹ so với canvas, kết hợp viền mờ `rgba(255, 255, 255, 0.08)`.
-- **Dino Emerald Accent (`#10b981`)**: Màu xanh ngọc đại diện cho linh vật DinoBot, truyền tải năng lượng, sự nhanh nhạy và tính thân thiện.
-- **Discord Blurple (`#5865F2`)**: Màu thứ cấp đồng bộ với bản sắc của nền tảng Discord.
+Bảng màu mang phong cách **Emerald Banner + MEE6 Dark Gray Body**:
+- **Banner & CTA Band (Xanh Emerald)**: Hero Banner sử dụng dải chuyển sắc xanh Emerald (`#064e3b` → `#047857` → `#0d4b3e`) đổ mượt xuống nền xám `#1e212b`; Dải CTA ngay trên Footer sử dụng nền xanh Emerald nổi bật (`#047857` → `#059669` → `#0d9488`).
+- **Canvas Nền Xám (`#1e212b`)**: Nền xám charcoal kiểu MEE6 ở phần thân trang, tách bạch với banner xanh ở hai đầu trên/dưới.
+- **Bề Mặt Container (`#262a36`)**: Nền card nổi bật nhẹ so với nền xám `#1e212b`, kết hợp viền mờ `rgba(255, 255, 255, 0.08)`.
+- **Dino Emerald Accent (`#10b981`)**: Màu xanh ngọc đại diện cho linh vật DinoBot.
+- **Discord Blurple (`#5865F2`)**: Màu thứ cấp đồng bộ với nền tảng Discord.
 - **Text Hierarchy**: Text chính `#ffffff`, text phụ `#cbd5e1`, text ghi chú / thời gian `#94a3b8` luôn đảm bảo tỷ lệ tương phản WCAG AA ≥ 4.5:1.
 
 ## Typography

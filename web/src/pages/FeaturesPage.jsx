@@ -4,8 +4,10 @@ import CtaSection from "../components/CtaSection";
 
 const FeaturesPage = () => {
   return (
-    <div className="pt-24 pb-12">
-      <Features />
+    <div className="pt-24">
+      <div className="pb-12">
+        <Features />
+      </div>
       <CtaSection />
     </div>
   );

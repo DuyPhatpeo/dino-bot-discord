@@ -33,7 +33,7 @@ const Navbar = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
         isScrolled
-          ? "backdrop-blur-xl bg-[#171a21]/90 border-b border-[#2b3042] shadow-lg shadow-black/25"
+          ? "backdrop-blur-xl bg-[#1e212b]/95 border-b border-white/[0.08] shadow-lg shadow-black/25"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -94,7 +94,7 @@ const Navbar = () => {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation Menu"
-            className="p-2.5 rounded-xl bg-[#202430] border border-[#2e3448] text-slate-200 hover:text-white transition cursor-pointer"
+            className="p-2.5 rounded-xl bg-black/25 border border-white/15 text-white hover:bg-black/40 transition cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -109,7 +109,7 @@ const Navbar = () => {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden border-b border-[#2b3042] bg-[#171a21]/95 backdrop-blur-xl px-6 py-5 space-y-2 shadow-2xl"
+            className="lg:hidden border-b border-white/[0.08] bg-[#1e212b]/95 backdrop-blur-xl px-6 py-5 space-y-2 shadow-2xl"
           >
             {NAV_LINKS.map((link) => (
               <NavLink
