@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { BOT_LINKS, BOT_VERSION } from "../data/botData";
 const logo = "/logo.png";
-import { UserPlus, LifeBuoy, Zap, Github, Gamepad2, Code, Settings, Plus, Sparkles } from "lucide-react";
+import { UserPlus, Zap, Gamepad2, Code, Settings, Plus } from "lucide-react";
 
 const Hero = () => {
   return (
@@ -96,38 +96,25 @@ const Hero = () => {
             Phát nhạc đa nền tảng, quản trị tức thì và mini games giải trí — điều khiển 100% bằng Slash Commands (<span className="text-emerald-400 font-mono">/</span>) ngay trên Discord mà không cần web dashboard phức tạp.
           </p>
 
-          {/* Row of Action Buttons */}
-          <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5">
-            {/* Pill 1: MỜI BOT (Emerald) */}
+          {/* Focused Action Buttons (MEE6-style: 1 Primary + 1 Secondary) */}
+          <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
             <a
               href={BOT_LINKS.invite}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-105 transition-all cursor-pointer"
+              className="flex items-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-[1.03] transition-all cursor-pointer"
             >
-              <UserPlus className="w-4 h-4 text-slate-950" />
-              <span>MỜI BOT VÀO SERVER</span>
+              <UserPlus className="w-4 h-4 text-slate-950" aria-hidden="true" />
+              <span>Thêm Vào Discord</span>
             </a>
 
-            {/* Pill 2: TRA CỨU LỆNH (Cyan/Indigo) */}
             <Link
-              to="/commands"
-              className="flex items-center gap-2 px-5 py-3 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 transition-all cursor-pointer"
+              to="/features"
+              className="flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-[#202430] hover:bg-[#282d3d] border border-[#2e3448] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-[1.03] transition-all cursor-pointer"
             >
-              <Zap className="w-4 h-4 text-slate-950" />
-              <span>TRA CỨU 34 LỆNH</span>
+              <Zap className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+              <span>Xem Tính Năng</span>
             </Link>
-
-            {/* Pill 3: HỖ TRỢ (Teal) */}
-            <a
-              href={BOT_LINKS.support}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-3 rounded-full bg-[#202430] hover:bg-[#282d3d] border border-[#2e3448] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-105 transition-all cursor-pointer"
-            >
-              <LifeBuoy className="w-4 h-4 text-emerald-400" />
-              <span>HỖ TRỢ</span>
-            </a>
           </div>
         </motion.div>
       </div>

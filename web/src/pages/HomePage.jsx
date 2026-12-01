@@ -2,25 +2,22 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
 import Stats from "../components/Stats";
-import QuickStart from "../components/QuickStart";
 import DiscordPreview from "../components/DiscordPreview";
+import QuickStart from "../components/QuickStart";
 import CtaSection from "../components/CtaSection";
-import { ArrowRight, Sparkles, Terminal } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const HomePage = () => {
   return (
     <div>
-      {/* 1. Hero Banner */}
+      {/* 1. Hero Banner (Focused MEE6-style: Headline + 2 Actions + Mascot) */}
       <Hero />
 
-      {/* 2. Key Stats Bar */}
+      {/* 2. Key Stats Strip */}
       <Stats />
 
-      {/* 3. 3-Step Quick Start Guide (Direct on Discord) */}
-      <QuickStart />
-
-      {/* 4. Alternating Real-World Discord Experiences (4 Featured Flows) */}
-      <section className="py-20 px-4 sm:px-6 relative z-10 border-t border-[#2b3040]/50">
+      {/* 3. Alternating Feature Showcases (4 Featured Discord Experiences) */}
+      <section className="py-20 px-4 sm:px-6 relative z-10">
         <div className="max-w-3xl mx-auto text-center mb-14 lg:mb-20">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
             Trải Nghiệm Thực Tế Trên Discord
@@ -32,29 +29,24 @@ const HomePage = () => {
 
         <DiscordPreview />
 
-        {/* Quick Navigation to Dedicated Sub-Pages */}
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-14 text-center">
           <Link
             to="/commands"
-            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-[#202430] border border-[#2b3040] hover:border-emerald-500/40 text-emerald-400 hover:text-emerald-300 text-xs sm:text-sm font-bold uppercase tracking-wider transition hover:scale-105 shadow-md cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-emerald-400 hover:text-emerald-300 transition-colors group"
           >
-            <Terminal className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-            <span>Tra cứu toàn bộ 34 lệnh</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-
-          <Link
-            to="/features"
-            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-[#202430] border border-[#2b3040] hover:border-teal-500/40 text-teal-400 hover:text-teal-300 text-xs sm:text-sm font-bold uppercase tracking-wider transition hover:scale-105 shadow-md cursor-pointer"
-          >
-            <Sparkles className="w-4 h-4 text-teal-400" aria-hidden="true" />
-            <span>Khám phá 5 module tính năng</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <span>Xem toàn bộ 34 lệnh của DinoBot</span>
+            <ArrowRight
+              className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </section>
 
-      {/* 5. Call To Action Footer Banner */}
+      {/* 4. Simple 3-Step Setup */}
+      <QuickStart />
+
+      {/* 5. Bottom Conversion Banner (Single Primary CTA) */}
       <CtaSection />
     </div>
   );
