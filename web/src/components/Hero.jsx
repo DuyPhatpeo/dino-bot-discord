@@ -95,8 +95,8 @@ const Hero = () => {
             </p>
           </div>
 
-          <p className="text-base sm:text-lg text-emerald-50/90 max-w-lg leading-relaxed font-medium">
-            Phát nhạc đa nền tảng, quản trị tức thì và mini games giải trí trực tiếp bằng Slash Commands trên Discord.
+          <p className="text-base sm:text-lg text-emerald-50/90 max-w-2xl leading-relaxed font-medium">
+            Phát nhạc, quản trị và mini games trực tiếp trên Discord.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">

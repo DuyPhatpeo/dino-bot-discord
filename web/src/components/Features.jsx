@@ -31,18 +31,12 @@ const Features = () => {
     <section id="features" className="py-16 px-4 sm:px-6 relative z-10">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2 block">
-            Hệ Thống Tính Năng
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
-            34 Lệnh Tích Hợp Sẵn Trong{" "}
-            <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
-              5 Module Chuyên Sâu
-            </span>
-          </h2>
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            DinoBot hoạt động 100% bằng Slash Commands (<code className="px-1.5 py-0.5 rounded bg-[#171a21] border border-slate-700 text-emerald-400 font-mono text-xs">/</code>) và Prefix (<code className="px-1.5 py-0.5 rounded bg-[#171a21] border border-slate-700 text-emerald-400 font-mono text-xs">!</code>) trực tiếp trong kênh chat. Không cần cấu hình web rườm rà.
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-3">
+            Tính Năng <span className="text-emerald-400">DinoBot</span>
+          </h1>
+          <p className="text-slate-300 text-sm sm:text-base">
+            Tích hợp 34 lệnh thuộc 5 nhóm chức năng dùng trực tiếp trên Discord.
           </p>
         </div>
 
@@ -57,7 +51,7 @@ const Features = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="p-6 sm:p-7 rounded-3xl bg-[#202430] border border-[#2b3040] hover:border-emerald-500/40 transition-all duration-200 flex flex-col justify-between group shadow-lg"
+                className="p-6 sm:p-7 rounded-3xl bg-[#262a36] border border-white/[0.08] hover:border-emerald-500/40 transition-all duration-200 flex flex-col justify-between group shadow-lg"
               >
                 <div>
                   {/* Top Bar: Icon & Module Status */}
